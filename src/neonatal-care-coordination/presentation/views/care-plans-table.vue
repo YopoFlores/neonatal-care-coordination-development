@@ -31,7 +31,7 @@ const getSeverity = (priority) => {
   <DataTable
       :value="carePlans"
       paginator
-      :rows="5"
+      :rows="10"
       tableStyle="min-width: 50rem"
   >
 

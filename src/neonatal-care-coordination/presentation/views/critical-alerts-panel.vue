@@ -1,6 +1,10 @@
 <script setup>
 import Card from 'primevue/card';
 import Tag from 'primevue/tag';
+import Button from 'primevue/button';
+import { useRouter } from 'vue-router';
+import NeonateDetailsDialog from './neonate-details-dialog.vue';
+import {ref} from "vue";
 
 defineProps({
   carePlans: {
@@ -8,6 +12,24 @@ defineProps({
     required: true
   }
 });
+
+const dialogVisible = ref(false);
+
+const selectedCarePlan = ref(null);
+
+const openDetails = (plan) => {
+
+  selectedCarePlan.value = plan;
+
+  dialogVisible.value = true;
+};
+
+const router = useRouter();
+
+const viewDetails = (id) => {
+
+  router.push(`/care-plans/${id}`);
+}
 
 const criticalAlerts = (plans) => {
 
@@ -76,10 +98,22 @@ const getAlertMessage = (plan) => {
 
           </div>
 
-          <Tag
-              value="Critical"
-              severity="danger"
-          />
+          <div class="flex align-items-center gap-2">
+
+            <Button
+                label="View Details"
+                icon="pi pi-eye"
+                size="small"
+                outlined
+                @click="openDetails(plan)"
+            />
+
+            <Tag
+                value="Critical"
+                severity="danger"
+            />
+
+          </div>
 
         </div>
 
@@ -88,5 +122,10 @@ const getAlertMessage = (plan) => {
     </template>
 
   </Card>
+
+  <NeonateDetailsDialog
+      v-model:visible="dialogVisible"
+      :carePlan="selectedCarePlan"
+  />
 
 </template>

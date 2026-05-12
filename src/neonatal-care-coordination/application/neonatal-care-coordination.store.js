@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia';
-import { CareCoordinationService } from '../infrastructure/api/care-coordination.api';
+import { CareCoordinationService } from '../infrastructure/care-coordination.api.js';
 
 const apiService = new CareCoordinationService();
 

@@ -4,25 +4,23 @@ import { onMounted, ref } from 'vue';
 import Button from 'primevue/button';
 
 import { useCareCoordinationStore }
-  from '../../application/care-coordination.store';
+  from '../../application/neonatal-care-coordination.store.js';
 
 import DashboardStats
-  from '../components/dashboard-stats.component.vue';
+  from './dashboard-stats.vue';
+
 
 import NeonatalCarePlanCard
-  from '../components/neonatal-care-plan-card.component.vue';
+  from './neonatal-care-plan-card.vue';
 
 import CriticalAlertsPanel
-  from '../components/critical-alerts-panel.component.vue';
+  from './critical-alerts-panel.vue';
 
 import CarePlansTable
-  from '../components/care-plans-table.component.vue';
-
-import VitalSignsChart
-  from '../components/vital-signs-chart.component.vue';
+  from './care-plans-table.vue';
 
 import CreateCarePlanDialog
-  from '../components/create-care-plan-dialog.component.vue';
+  from './create-care-plan-dialog.vue';
 
 const store = useCareCoordinationStore();
 
@@ -60,11 +58,9 @@ const handleCreateCarePlan =
 
   <div class="p-4">
 
-    <div
-        class="flex justify-content-between align-items-center mb-4"
-    >
+    <div class="flex justify-content-between align-items-center mb-4">
 
-      <h1 class="text-3xl">
+      <h1 class="text-3c">
         Neonatal Care Coordination Dashboard
       </h1>
 
@@ -75,6 +71,14 @@ const handleCreateCarePlan =
       />
 
     </div>
+
+    <h2 class="text-2xl mt-6 mb-3">
+      Neonatal Monitoring Overview
+    </h2>
+
+    <CarePlansTable
+        :carePlans="store.carePlans"
+    />
 
     <DashboardStats
         :totalCarePlans="store.carePlans.length"
@@ -94,6 +98,8 @@ const handleCreateCarePlan =
         :carePlans="store.carePlans"
     />
 
+   <!--    NEONATAL CARE PLAN CARD
+
     <div class="grid mt-4">
 
       <div
@@ -109,18 +115,7 @@ const handleCreateCarePlan =
       </div>
 
     </div>
-
-    <h2 class="text-2xl mt-6 mb-3">
-      Neonatal Monitoring Overview
-    </h2>
-
-    <CarePlansTable
-        :carePlans="store.carePlans"
-    />
-
-    <VitalSignsChart
-        :vitalSigns="store.vitalSigns"
-    />
+   -->
 
     <CreateCarePlanDialog
         v-model:visible="dialogVisible"

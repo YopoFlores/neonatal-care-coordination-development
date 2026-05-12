@@ -4,13 +4,13 @@ import { onMounted, ref } from 'vue';
 import Button from 'primevue/button';
 
 import { useCareCoordinationStore }
-  from '../../application/care-coordination.store';
+  from '../../application/neonatal-care-coordination.store.js';
 
 import CarePlansTable
-  from '../components/care-plans-table.component.vue';
+  from './care-plans-table.vue';
 
 import CreateCarePlanDialog
-  from '../components/create-care-plan-dialog.component.vue';
+  from './create-care-plan-dialog.vue';
 
 const store = useCareCoordinationStore();
 

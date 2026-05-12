@@ -95,6 +95,18 @@
       "createdDate": "2026-05-11",
       "lastReviewDate": "2026-05-11",
       "id": "lcaHDbFe1HU"
+    },
+    {
+      "neonateName": "Roberto Chen",
+      "riskLevel": "Low",
+      "status": "Active",
+      "priorityLevel": "High",
+      "monitoringFrequency": "Daily",
+      "nextFollowUpDate": "2026/05/12",
+      "assignedPediatrician": "Dr. Hola",
+      "createdDate": "2026-05-11",
+      "lastReviewDate": "2026-05-11",
+      "id": "hjXDcLI2kA8"
     }
   ],
   "followUps": [
@@ -189,26 +201,6 @@
       "generatedBy": "Rehab Dept",
       "generatedDate": "2026-05-10",
       "status": "Pending"
-    }
-  ],
-  "vitalSigns": [
-    {
-      "id": "1",
-      "neonateName": "Lucas Ramirez",
-      "dates": [
-        "May 7",
-        "May 8",
-        "May 9",
-        "May 10",
-        "May 11"
-      ],
-      "temperatures": [
-        36.5,
-        36.8,
-        37,
-        37.5,
-        38.2
-      ]
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

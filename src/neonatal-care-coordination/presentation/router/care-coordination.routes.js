@@ -1,8 +1,11 @@
-import CareCoordinationDashboardPage
-    from '../pages/care-coordination-dashboard.page.vue';
+import CareCoordinationDashboard
+    from '../views/care-coordination-dashboard.vue';
 
-import CarePlansPage
-    from '../pages/care-plans.page.vue';
+import CarePlans
+    from '../views/care-plans.vue';
+
+import NeonateDetails
+    from '../views/neonate-details.vue';
 
 export default [
 
@@ -14,12 +17,18 @@ export default [
     {
         path: '/dashboard',
         name: 'care-coordination-dashboard',
-        component: CareCoordinationDashboardPage
+        component: CareCoordinationDashboard
     },
 
     {
         path: '/care-plans',
         name: 'care-plans',
-        component: CarePlansPage
+        component: CarePlans
+    },
+
+    {
+        path: '/care-plans/:id',
+        name: 'neonate-details',
+        component: NeonateDetails
     }
 ];
